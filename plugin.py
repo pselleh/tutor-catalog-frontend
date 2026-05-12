@@ -8,10 +8,21 @@ hooks.Filters.CONFIG_DEFAULTS.add_items([
 hooks.Filters.ENV_PATCHES.add_item((
     "caddyfile",
     """
-{{ CATALOG_FRONTEND_HOST }} {
-    root * {{ CATALOG_FRONTEND_ROOT }}
+catalog.eadvantage.com {
+    root * /var/www/catalog
+
     try_files {path} /index.html
+
     file_server
 }
+"""
+))
+
+hooks.Filters.ENV_PATCHES.add_item((
+    "local-docker-compose-services",
+    """
+caddy:
+  volumes:
+    - /var/www/catalog:/var/www/catalog:ro
 """
 ))
